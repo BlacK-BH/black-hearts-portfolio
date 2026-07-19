@@ -61,6 +61,12 @@
         <p>Simulated Stock Price: $<span id="stock-price">125.50</span></p>
         <button id="trade-btn" style="padding: 10px 20px; background-color: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%;">Run Next Market Second</button>
         <p id="engine-status" style="font-weight: bold; margin-top: 15px; font-size: 0.9rem;">System Idle...</p>
+                <!-- Trading Receipt Log -->
+        <div style="margin-top: 20px; text-align: left; padding: 10px; background-color: #161b22; border: 1px solid #30363d; border-radius: 6px; max-height: 100px; overflow-y: auto;">
+            <p style="font-size: 0.8rem; color: #8b949e; margin: 0 0 5px 0; font-weight: bold; border-bottom: 1px solid #30363d; padding-bottom: 5px;">📜 Transaction History</p>
+            <div id="trade-log" style="font-size: 0.75rem; color: #c9d1d9; font-family: monospace;"></div>
+        </div>
+
 </div>
             <script>
             // Set up our initial trading desk tracking states
@@ -87,6 +93,8 @@
                         
                         statusBox.innerText = "✅ BUY SIGNAL: Price dropped to $" + randomPrice + ". Purchased 1 share automatically.";
                         statusBox.style.color = "#51cf66";
+                        document.getElementById("trade-log").innerHTML += "<div>✅ BOUGHT 1 share @ $" + randomPrice + "</div>";
+
                     } else {
                         statusBox.innerText = "⚠️ BUY SIGNAL TRIPPED: Price is cheap ($" + randomPrice + "), but you have insufficient funds!";
                         statusBox.style.color = "#e5c07b";
@@ -100,6 +108,8 @@
                         
                         statusBox.innerText = "⚠️ SELL TRACE: Price spiked to $" + randomPrice + ". Sold 1 share automatically for profit.";
                         statusBox.style.color = "#ff6b6b";
+                        document.getElementById("trade-log").innerHTML += "<div>⚠️ SOLD 1 share @ $" + randomPrice + "</div>";
+
                     } else {
                         statusBox.innerText = "📉 SHORT OPPORTUNITY: Price is high ($" + randomPrice + "), but you own 0 shares to liquidate!";
                         statusBox.style.color = "#a8b9c7";
