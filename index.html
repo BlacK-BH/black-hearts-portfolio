@@ -55,16 +55,26 @@
         <p id="engine-status" style="font-weight: bold; margin-top: 15px;">System Idle...</p>
 
         <script>
-            document.getElementById("trade-btn").addEventListener("click", function() {
-                let price = parseFloat(document.getElementById("stock-price").innerText);
+                        document.getElementById("trade-btn").addEventListener("click", function() {
+                // QUANT HACK: Generate a random stock price between $50.00 and $150.00
+                let randomPrice = (Math.random() * (150 - 50) + 50).toFixed(2);
+                
+                // Update the screen with the new random price
+                document.getElementById("stock-price").innerText = randomPrice;
+                
+                let price = parseFloat(randomPrice);
                 let statusBox = document.getElementById("engine-status");
 
+                // Evaluate the algorithmic thresholds
                 if (price > 100) {
-                    statusBox.innerText = "⚠️ ALERT: Price is above target ($100). Executing automated SELL order.";
+                    statusBox.innerText = "⚠️ ALERT: Price is high ($" + price + "). Executing automated SELL order.";
                     statusBox.style.color = "#ff6b6b";
                 } else {
-                    statusBox.innerText = "✅ BUY SIGNAL: Price is cheap. Executing automated BUY order.";
+                    statusBox.innerText = "✅ BUY SIGNAL: Price is cheap ($" + price + "). Executing automated BUY order.";
                     statusBox.style.color = "#51cf66";
+                }
+            });
+
                 }
             });
         </script>
