@@ -48,6 +48,27 @@
         <h1>Black Hearts Tech 🖤</h1>
         <p class="tagline">Built out of nothing. Software developer & creator.</p>
         <div class="badge">System Online // Main Developer: BlacK-BH</div>
+                <hr style="border: 0; border-top: 1px solid #30363d; margin: 20px 0;">
+        <h2>🚀 Quant Engine Practice</h2>
+        <p>Simulated Stock Price: $<span id="stock-price">125.50</span></p>
+        <button id="trade-btn" style="padding: 10px 20px; background-color: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; cursor: pointer;">Run Logic</button>
+        <p id="engine-status" style="font-weight: bold; margin-top: 15px;">System Idle...</p>
+
+        <script>
+            document.getElementById("trade-btn").addEventListener("click", function() {
+                let price = parseFloat(document.getElementById("stock-price").innerText);
+                let statusBox = document.getElementById("engine-status");
+
+                if (price > 100) {
+                    statusBox.innerText = "⚠️ ALERT: Price is above target ($100). Executing automated SELL order.";
+                    statusBox.style.color = "#ff6b6b";
+                } else {
+                    statusBox.innerText = "✅ BUY SIGNAL: Price is cheap. Executing automated BUY order.";
+                    statusBox.style.color = "#51cf66";
+                }
+            });
+        </script>
+
     </div>
 </body>
 </html>
