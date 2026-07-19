@@ -48,37 +48,74 @@
         <h1>Black Hearts Tech 🖤</h1>
         <p class="tagline">Built out of nothing. Software developer & creator.</p>
         <div class="badge">System Online // Main Developer: BlacK-BH</div>
-                <hr style="border: 0; border-top: 1px solid #30363d; margin: 20px 0;">
+ 
+            <hr style="border: 0; border-top: 1px solid #30363d; margin: 20px 0;">
         <h2>🚀 Quant Engine Practice</h2>
-        <p>Simulated Stock Price: $<span id="stock-price">125.50</span></p>
-        <button id="trade-btn" style="padding: 10px 20px; background-color: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; cursor: pointer;">Run Logic</button>
-        <p id="engine-status" style="font-weight: bold; margin-top: 15px;">System Idle...</p>
+        
+        <!-- Live Trading Portfolio Stats -->
+        <div style="display: flex; justify-content: space-around; margin: 15px 0; font-size: 0.95rem;">
+            <div>💰 Wallet: <span id="user-wallet" style="color: #51cf66; font-weight: bold;">$1000.00</span></div>
+            <div>📈 Shares Held: <span id="user-shares" style="font-weight: bold; color: #a8b9c7;">0</span></div>
+        </div>
 
-        <script>
-                        document.getElementById("trade-btn").addEventListener("click", function() {
-                // QUANT HACK: Generate a random stock price between $50.00 and $150.00
+        <p>Simulated Stock Price: $<span id="stock-price">125.50</span></p>
+        <button id="trade-btn" style="padding: 10px 20px; background-color: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%;">Run Next Market Second</button>
+        <p id="engine-status" style="font-weight: bold; margin-top: 15px; font-size: 0.9rem;">System Idle...</p>
+</div>
+            <script>
+            // Set up our initial trading desk tracking states
+            let walletBalance = 1000.00;
+            let sharesOwned = 0;
+
+            document.getElementById("trade-btn").addEventListener("click", function() {
+                // Generate a volatile, randomized stock price
                 let randomPrice = (Math.random() * (150 - 50) + 50).toFixed(2);
+                let price = parseFloat(randomPrice);
                 
-                // Update the screen with the new random price
+                // Update the price on the dashboard screen
                 document.getElementById("stock-price").innerText = randomPrice;
                 
-                let price = parseFloat(randomPrice);
                 let statusBox = document.getElementById("engine-status");
+                let walletDisplay = document.getElementById("user-wallet");
+                let sharesDisplay = document.getElementById("user-shares");
 
-                // Evaluate the algorithmic thresholds
-                if (price > 100) {
-                    statusBox.innerText = "⚠️ ALERT: Price is high ($" + price + "). Executing automated SELL order.";
-                    statusBox.style.color = "#ff6b6b";
-                } else {
-                    statusBox.innerText = "✅ BUY SIGNAL: Price is cheap ($" + price + "). Executing automated BUY order.";
-                    statusBox.style.color = "#51cf66";
+                // ALGORITHMIC RULE 1: Price is dropping (BUY SIGNAL)
+                if (price < 90) {
+                    if (walletBalance >= price) {
+                        walletBalance -= price; // Deduct cash
+                        sharesOwned += 1;       // Add a share
+                        
+                        statusBox.innerText = "✅ BUY SIGNAL: Price dropped to $" + randomPrice + ". Purchased 1 share automatically.";
+                        statusBox.style.color = "#51cf66";
+                    } else {
+                        statusBox.innerText = "⚠️ BUY SIGNAL TRIPPED: Price is cheap ($" + randomPrice + "), but you have insufficient funds!";
+                        statusBox.style.color = "#e5c07b";
+                    }
+                } 
+                // ALGORITHMIC RULE 2: Price is peaking (SELL SIGNAL)
+                else if (price > 120) {
+                    if (sharesOwned > 0) {
+                        walletBalance += price; // Add cash
+                        sharesOwned -= 1;       // Remove a share
+                        
+                        statusBox.innerText = "⚠️ SELL TRACE: Price spiked to $" + randomPrice + ". Sold 1 share automatically for profit.";
+                        statusBox.style.color = "#ff6b6b";
+                    } else {
+                        statusBox.innerText = "📉 SHORT OPPORTUNITY: Price is high ($" + randomPrice + "), but you own 0 shares to liquidate!";
+                        statusBox.style.color = "#a8b9c7";
+                    }
+                } 
+                // ALGORITHMIC RULE 3: Market is sideways (HOLD SIGNAL)
+                else {
+                    statusBox.innerText = "⏳ MARKET HOLD: Price is sitting at $" + randomPrice + ". Conditions neutral. No orders executed.";
+                    statusBox.style.color = "#a8b9c7";
                 }
-            });
 
-                }
+                // Refresh our live portfolio display metrics
+                walletDisplay.innerText = "$" + walletBalance.toFixed(2);
+                sharesDisplay.innerText = sharesOwned;
             });
         </script>
 
-    </div>
 </body>
 </html>
